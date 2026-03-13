@@ -1,0 +1,151 @@
+export const mockProducts = [
+  { id: 1, name: 'Organic Apples', category: 'Fruits', price: 4.99, stock: 150, image: '🍎' },
+  { id: 2, name: 'Fresh Bananas', category: 'Fruits', price: 2.49, stock: 200, image: '🍌' },
+  { id: 3, name: 'Whole Milk', category: 'Dairy', price: 3.99, stock: 80, image: '🥛' },
+  { id: 4, name: 'Cheddar Cheese', category: 'Dairy', price: 6.99, stock: 45, image: '🧀' },
+  { id: 5, name: 'Sourdough Bread', category: 'Bakery', price: 5.49, stock: 60, image: '🍞' },
+  { id: 6, name: 'Free Range Eggs', category: 'Dairy', price: 5.99, stock: 100, image: '🥚' },
+  { id: 7, name: 'Fresh Salmon', category: 'Seafood', price: 12.99, stock: 30, image: '🐟' },
+  { id: 8, name: 'Chicken Breast', category: 'Meat', price: 8.99, stock: 55, image: '🍗' },
+  { id: 9, name: 'Broccoli', category: 'Vegetables', price: 2.99, stock: 90, image: '🥦' },
+  { id: 10, name: 'Carrots', category: 'Vegetables', price: 1.99, stock: 120, image: '🥕' },
+  { id: 11, name: 'Orange Juice', category: 'Beverages', price: 4.49, stock: 70, image: '🧃' },
+  { id: 12, name: 'Greek Yogurt', category: 'Dairy', price: 4.99, stock: 85, image: '🥛' },
+]
+
+export const mockOrders = [
+  {
+    id: 'ORD-001',
+    customer: 'John Doe',
+    items: [{ name: 'Organic Apples', qty: 2 }, { name: 'Whole Milk', qty: 1 }],
+    total: 13.97,
+    status: 'delivered',
+    driverId: 'DRV-001',
+    estimatedTime: '25 min',
+    actualTime: '23 min',
+    createdAt: '2024-01-15T09:30:00Z',
+  },
+  {
+    id: 'ORD-002',
+    customer: 'Jane Smith',
+    items: [{ name: 'Fresh Salmon', qty: 1 }, { name: 'Broccoli', qty: 2 }],
+    total: 18.97,
+    status: 'in-transit',
+    driverId: 'DRV-002',
+    estimatedTime: '18 min',
+    actualTime: null,
+    createdAt: '2024-01-15T10:15:00Z',
+  },
+  {
+    id: 'ORD-003',
+    customer: 'Mike Johnson',
+    items: [{ name: 'Chicken Breast', qty: 2 }, { name: 'Sourdough Bread', qty: 1 }],
+    total: 23.47,
+    status: 'preparing',
+    driverId: null,
+    estimatedTime: '35 min',
+    actualTime: null,
+    createdAt: '2024-01-15T10:45:00Z',
+  },
+  {
+    id: 'ORD-004',
+    customer: 'Sarah Wilson',
+    items: [{ name: 'Fresh Bananas', qty: 3 }, { name: 'Greek Yogurt', qty: 2 }],
+    total: 17.95,
+    status: 'pending',
+    driverId: null,
+    estimatedTime: '30 min',
+    actualTime: null,
+    createdAt: '2024-01-15T11:00:00Z',
+  },
+]
+
+export const mockDrivers = [
+  {
+    id: 'DRV-001',
+    name: 'Alex Thompson',
+    status: 'available',
+    location: { lat: 34.0522, lng: -118.2437 },
+    completedDeliveries: 47,
+    rating: 4.8,
+    currentOrder: null,
+  },
+  {
+    id: 'DRV-002',
+    name: 'Maria Garcia',
+    status: 'delivering',
+    location: { lat: 34.0600, lng: -118.2500 },
+    completedDeliveries: 62,
+    rating: 4.9,
+    currentOrder: 'ORD-002',
+  },
+  {
+    id: 'DRV-003',
+    name: 'James Wilson',
+    status: 'available',
+    location: { lat: 34.0400, lng: -118.2300 },
+    completedDeliveries: 38,
+    rating: 4.7,
+    currentOrder: null,
+  },
+  {
+    id: 'DRV-004',
+    name: 'Emily Chen',
+    status: 'on-break',
+    location: { lat: 34.0500, lng: -118.2400 },
+    completedDeliveries: 55,
+    rating: 4.8,
+    currentOrder: null,
+  },
+]
+
+export const mockDemandPredictions = [
+  { hour: 6, predicted: 15, actual: 12, item: 'Organic Apples' },
+  { hour: 7, predicted: 28, actual: 25, item: 'Organic Apples' },
+  { hour: 8, predicted: 45, actual: 48, item: 'Organic Apples' },
+  { hour: 9, predicted: 52, actual: 50, item: 'Organic Apples' },
+  { hour: 10, predicted: 38, actual: 35, item: 'Organic Apples' },
+  { hour: 11, predicted: 42, actual: 45, item: 'Organic Apples' },
+  { hour: 12, predicted: 55, actual: null, item: 'Organic Apples' },
+  { hour: 13, predicted: 48, actual: null, item: 'Organic Apples' },
+  { hour: 14, predicted: 35, actual: null, item: 'Organic Apples' },
+  { hour: 15, predicted: 40, actual: null, item: 'Organic Apples' },
+  { hour: 16, predicted: 50, actual: null, item: 'Organic Apples' },
+  { hour: 17, predicted: 65, actual: null, item: 'Organic Apples' },
+  { hour: 18, predicted: 58, actual: null, item: 'Organic Apples' },
+  { hour: 19, predicted: 42, actual: null, item: 'Organic Apples' },
+  { hour: 20, predicted: 30, actual: null, item: 'Organic Apples' },
+]
+
+export const mockOptimizedRoute = {
+  driverLocation: { lat: 34.0522, lng: -118.2437 },
+  optimizedRoute: [
+    { order_id: 'ORD-003', lat: 34.0600, lng: -118.2500, step_order: 1, address: '123 Main St' },
+    { order_id: 'ORD-004', lat: 34.0400, lng: -118.2300, step_order: 2, address: '456 Oak Ave' },
+    { order_id: 'ORD-002', lat: 34.0700, lng: -118.2600, step_order: 3, address: '789 Pine Rd' },
+  ],
+  estimatedTravelTime: 28,
+  totalDistance: 8.5,
+  fuelSavings: 12,
+}
+
+export const mockHistoricalSales = [
+  { date: '2024-01-08', orders: 145, revenue: 3245 },
+  { date: '2024-01-09', orders: 158, revenue: 3567 },
+  { date: '2024-01-10', orders: 142, revenue: 3102 },
+  { date: '2024-01-11', orders: 167, revenue: 3890 },
+  { date: '2024-01-12', orders: 189, revenue: 4234 },
+  { date: '2024-01-13', orders: 203, revenue: 4567 },
+  { date: '2024-01-14', orders: 178, revenue: 4012 },
+]
+
+export const mockInventory = [
+  { id: 1, name: 'Organic Apples', stock: 150, minStock: 50, status: 'healthy' },
+  { id: 2, name: 'Fresh Bananas', stock: 200, minStock: 60, status: 'healthy' },
+  { id: 3, name: 'Whole Milk', stock: 80, minStock: 40, status: 'healthy' },
+  { id: 4, name: 'Cheddar Cheese', stock: 45, minStock: 30, status: 'warning' },
+  { id: 5, name: 'Sourdough Bread', stock: 60, minStock: 35, status: 'healthy' },
+  { id: 6, name: 'Fresh Salmon', stock: 30, minStock: 25, status: 'critical' },
+  { id: 7, name: 'Chicken Breast', stock: 55, minStock: 40, status: 'healthy' },
+  { id: 8, name: 'Broccoli', stock: 90, minStock: 50, status: 'healthy' },
+]
